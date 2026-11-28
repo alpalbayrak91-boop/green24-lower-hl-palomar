@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Green's Open Problem 24: the lower bound gamma >= 1/12"
+  description: >-
+    Let gamma be the limsup of M(n)/n^2, where M(n) is the maximum number of affine
+    translates of {0,1,3} contained in a set of n integers. This project proves the
+    known lower bound gamma >= 1/12 ([Aa19], equation (1.2)) for the statement of
+    google-deepmind/formal-conjectures.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30", "05D05"]
+
+sources:
+  - title: "Maximising the number of solutions to a linear equation in a set of integers"
+    authors:
+      - "James Aaronson"
+    id: "Bull. London Math. Soc. 51 (2019), 577-594"
+    type: "article"
+    relationship: "independently-proves"
+    note: >-
+      Equation (1.2) states the bounds 1/12 <= gamma <= 3/4. The proof here counts the
+      translates in {0, ..., 12m - 1} directly and was not compared with the paper.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "FormalConjectures/GreensOpenProblems/24.lean in google-deepmind/formal-conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af1/FormalConjectures/GreensOpenProblems/24.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      The definitions max013AffineTranslates and gamma, the theorem upper_trivial with its
+      proof, and the statement of Green24.variants.lower_HL are copied verbatim.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "Ben Green, 100 open problems, Problem 24"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "web page"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved: Green24.variants.lower_HL (gamma >= 1/12). Not formalized: the upper bound
+    gamma <= 3/4 and the conjecture gamma = 1/3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A local AI coding agent chose the construction, wrote the Lean source and iterated
+        against the Lean compiler. No human edited the Lean source.
+      cost:
+        wall_time: "under one hour"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human asked for formal proofs of solved statements in formal-conjectures; the
+        choice of statement and the proof are the agent's.
+  spend_usd: "not tracked"
+  notes: >-
+    The human author directed the work and is responsible for this repository but has not
+    reviewed the proof line by line.
+
+fidelity:
+  divergences: "None: definitions and statement verbatim from formal-conjectures."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    scripts/verify-comparator.sh accepts the solution (con-ron, nanoda and the Lean kernel);
+    axioms propext, Classical.choice, Quot.sound only.
+
+alignment:
+  namespace: "Green24"
+  statements:
+    - source: "[Aa19] (1.2), lower bound, as stated in formal-conjectures"
+      lean: "Green24.variants.lower_HL"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: "Mathlib; google-deepmind/formal-conjectures for the statement."
