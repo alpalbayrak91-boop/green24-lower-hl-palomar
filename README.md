@@ -17,3 +17,5 @@ scripts/verify-comparator.sh
 
 `Challenge.lean`: upstream definitions and statement (`sorry`). `Solution.lean`: the proof
 (lemmas in `Green24LowerHL/`). Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+Palomar submissions go through <https://submit.palomar-registry.org/>.
