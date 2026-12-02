@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using the metadata below."
+title: "Green's Open Problem 24: Lean 4 formalization of the lower bound gamma >= 1/12"
+type: software
+authors:
+  - family-names: Albayrak
+    given-names: Alp
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+    affiliation: "Independent researcher, Istanbul, Türkiye"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: Apache-2.0
+repository-code: "https://github.com/alpalbayrak91-boop/green24-lower-hl-palomar"
+url: "https://github.com/alpalbayrak91-boop/green24-lower-hl-palomar"
+keywords:
+  - lean4
+  - formal-verification
+  - additive-combinatorics
+  - greens-open-problems
+  - mathlib
+abstract: >-
+  Machine-checked Lean 4 formalization of the known lower bound gamma >= 1/12
+  for Green's Open Problem 24 on the maximum number M(n) of affine translates of
+  {0, 1, 3} contained in a set of n integers (Green24.variants.lower_HL),
+  aligned with google-deepmind/formal-conjectures.
+references:
+  - type: article
+    title: "Maximising the number of solutions to a linear equation in a set of integers"
+    authors:
+      - family-names: Aaronson
+        given-names: James
+    journal: "Bulletin of the London Mathematical Society"
+    volume: 51
+    year: 2019
+    start: 577
+    end: 594
+  - type: software
+    title: "google-deepmind/formal-conjectures: FormalConjectures/GreensOpenProblems/24.lean"
+    authors:
+      - name: "google-deepmind/formal-conjectures contributors"
+    url: "https://github.com/google-deepmind/formal-conjectures"
